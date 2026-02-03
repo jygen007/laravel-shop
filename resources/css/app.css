@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 2px;
+  width: 0%;
+  background-color: #7c3aed; /* Violet Tailwind (violet-500) */
+  transition: width 0.4s ease-out;
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* Optimisations performances */
+#hero, #hero-bg, #hero-content, #hero-content h1, #hero-content p, #hero-content a {
+    will-change: transform, opacity;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+/* Animations d'entrée */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.animate-slide-up {
+    animation: slideUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Optimisations supplémentaires */
+#hero-bg {
+    transform: translateZ(-1px) scale(1.1);
+}
+
+#hero-content {
+    transform: translateZ(0);
+}
+
+    /* Optimisations performances existantes */
+#hero, #hero-bg, #hero-content, #hero-content h1, #hero-content p, #hero-content a {
+    will-change: transform, opacity;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+/* Transition plus douce pour les cartes */
+.product-card {
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    will-change: transform, opacity;
+}
+
+/* Animation de rebond léger pour l'apparition */
+@keyframes slideUpBounce {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(-5px) scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.product-card.opacity-100 {
+    animation: slideUpBounce 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+
+/* Animations spécifiques pour la section nouveautés */
+.bg-gray-900 h2,
+.bg-gray-900 .max-w-6xl {
+    will-change: transform, opacity;
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Effet de brillance sur l'image */
+.group:hover img {
+    transform: scale(1.1);
+}
+
+/* Animation de slide depuis la gauche avec rebond léger */
+@keyframes slideFromLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    70% {
+        opacity: 1;
+        transform: translateX(5px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.bg-gray-900 h2.opacity-100,
+.bg-gray-900 .max-w-6xl.opacity-100 {
+    animation: slideFromLeft 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+/* Délai pour le contenu */
+.bg-gray-900 .max-w-6xl.opacity-100 {
+    animation-delay: 0.2s;
+}
+
+
+/* Animations spécifiques pour les feature cards */
+.feature-card {
+    will-change: transform, opacity;
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Effet de brillance sur les images */
+.group:hover img {
+    transform: scale(1.1);
+}
+
+/* Animation de slide avec rebond */
+@keyframes slideFromLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    70% {
+        opacity: 1;
+        transform: translateX(5px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideFromRight {
+    0% {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    70% {
+        opacity: 1;
+        transform: translateX(-5px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.feature-card:nth-child(odd).opacity-100 {
+    animation: slideFromLeft 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.feature-card:nth-child(even).opacity-100 {
+    animation: slideFromRight 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
